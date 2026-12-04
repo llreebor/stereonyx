@@ -52,7 +52,7 @@
     --container-max-width: calc(
 		var(--container-width) + (2 * var(--container-side-padding))
 	);
-    --font-inter: "Inter", sans-serif;
+    --font-inter: "Inter", -apple-system, "Segoe UI", sans-serif;
     --color-primary: #7426fa;
     --color-primary-hover: #8155ec;
     --color-secondary: #232427;
@@ -271,6 +271,9 @@
   .-top-6 {
     top: calc(var(--spacing) * -6);
   }
+  .-top-12 {
+    top: calc(var(--spacing) * -12);
+  }
   .-top-23 {
     top: calc(var(--spacing) * -23);
   }
@@ -355,6 +358,9 @@
   .z-0 {
     z-index: 0;
   }
+  .z-1 {
+    z-index: 1;
+  }
   .z-5 {
     z-index: 5;
   }
@@ -408,6 +414,9 @@
   }
   .mx-auto {
     margin-inline: auto;
+  }
+  .-mt-10 {
+    margin-top: calc(var(--spacing) * -10);
   }
   .mt-1 {
     margin-top: var(--spacing);
@@ -727,6 +736,9 @@
   .max-w-211 {
     max-width: calc(var(--spacing) * 211);
   }
+  .max-w-360 {
+    max-width: calc(var(--spacing) * 360);
+  }
   .max-w-fit {
     max-width: fit-content;
   }
@@ -791,6 +803,9 @@
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -1086,6 +1101,9 @@
   .bg-secondary {
     background-color: var(--color-secondary);
   }
+  .bg-transparent {
+    background-color: transparent;
+  }
   .bg-violet-600 {
     background-color: var(--color-violet-600);
   }
@@ -1128,6 +1146,9 @@
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
+  }
+  .p-13 {
+    padding: calc(var(--spacing) * 13);
   }
   .px-0 {
     padding-inline: 0px;
@@ -1222,9 +1243,6 @@
   .py-10 {
     padding-block: calc(var(--spacing) * 10);
   }
-  .py-13 {
-    padding-block: calc(var(--spacing) * 13);
-  }
   .py-14 {
     padding-block: calc(var(--spacing) * 14);
   }
@@ -1267,8 +1285,8 @@
   .pt-11 {
     padding-top: calc(var(--spacing) * 11);
   }
-  .pt-35 {
-    padding-top: calc(var(--spacing) * 35);
+  .pt-45 {
+    padding-top: calc(var(--spacing) * 45);
   }
   .pr-0 {
     padding-right: 0px;
@@ -2027,6 +2045,9 @@
     .md\:p-10 {
       padding: calc(var(--spacing) * 10);
     }
+    .md\:p-22 {
+      padding: calc(var(--spacing) * 22);
+    }
     .md\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
@@ -2056,9 +2077,6 @@
     }
     .md\:py-12 {
       padding-block: calc(var(--spacing) * 12);
-    }
-    .md\:py-22 {
-      padding-block: calc(var(--spacing) * 22);
     }
     .md\:pt-5\.5 {
       padding-top: calc(var(--spacing) * 5.5);
@@ -2149,6 +2167,14 @@
     .md\:leading-9\.5 {
       --tw-leading: calc(var(--spacing) * 9.5);
       line-height: calc(var(--spacing) * 9.5);
+    }
+    .md\:leading-\[1\.3\] {
+      --tw-leading: 1.3;
+      line-height: 1.3;
+    }
+    .md\:leading-normal {
+      --tw-leading: var(--leading-normal);
+      line-height: var(--leading-normal);
     }
   }
   @media (width >= 64rem) {
@@ -2257,6 +2283,9 @@
     }
     .lg\:p-\[50px\] {
       padding: 50px;
+    }
+    .lg\:px-0 {
+      padding-inline: 0px;
     }
     .lg\:px-6\.5 {
       padding-inline: calc(var(--spacing) * 6.5);
@@ -3600,7 +3629,6 @@
   }
   .card-top {
     position: relative;
-    z-index: 0;
     overflow: hidden;
     border-radius: var(--radius-lg);
     &::after {
@@ -3670,6 +3698,8 @@
     text-transform: uppercase;
   }
   .card-image {
+    position: relative;
+    z-index: calc(10 * -1);
     aspect-ratio: 1 / 1;
     width: 100%;
     overflow: hidden;
@@ -3678,7 +3708,6 @@
   .card-overlay {
     position: absolute;
     inset: 0px;
-    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3697,13 +3726,13 @@
       visibility: hidden;
     }
     @media (width >= 64rem) {
-      background-color: color-mix(in srgb, #000 60%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
-      }
-    }
-    @media (width >= 64rem) {
       opacity: 0%;
+    }
+    & button {
+      position: relative;
+    }
+    & button {
+      z-index: 10;
     }
   }
   .card-title {
@@ -3713,11 +3742,6 @@
     -webkit-line-clamp: 2;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
-    &:is(:where(.group):hover *) {
-      @media (hover: hover) {
-        text-decoration-line: underline;
-      }
-    }
   }
   .card-text {
     margin-top: calc(var(--spacing) * 0.5);
@@ -3729,6 +3753,53 @@
     line-height: var(--tw-leading, var(--text-sm--line-height));
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
+  }
+  .card-with-before {
+    position: relative;
+    isolation: isolate;
+    &::before {
+      content: var(--tw-content);
+      visibility: hidden;
+    }
+    &::before {
+      content: var(--tw-content);
+      position: absolute;
+    }
+    &::before {
+      content: var(--tw-content);
+      inset: 0px;
+    }
+    &::before {
+      content: var(--tw-content);
+      z-index: 10;
+    }
+    &::before {
+      content: var(--tw-content);
+      background-color: color-mix(in srgb, #000 60%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+      }
+    }
+    &::before {
+      content: var(--tw-content);
+      opacity: 0%;
+    }
+    &:hover {
+      @media (hover: hover) {
+        &::before {
+          content: var(--tw-content);
+          visibility: visible;
+        }
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        &::before {
+          content: var(--tw-content);
+          opacity: 100%;
+        }
+      }
+    }
   }
   .preview-card {
     border-radius: var(--radius-lg);

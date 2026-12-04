@@ -1520,7 +1520,7 @@
 				<section class="relative z-0 py-8 md:py-10 lg:py-20">
 					<!-- Image Vector -->
 					<img
-						class="absolute top-0 left-1/2 -z-10 hidden -translate-x-1/2 lg:block"
+						class="absolute -top-12 left-1/2 -z-10 hidden -translate-x-1/2 lg:block"
 						src="./images/contacts/square_bg.svg"
 						alt="vector"
 					/>
@@ -1533,7 +1533,7 @@
 							/>
 							<div class="max-w-122">
 								<h1 class="text-[28px] md:text-[34px]">Contact us</h1>
-								<p class="mt-4 text-base md:text-lg">
+								<p class="mt-4 text-base md:text-lg md:leading-normal">
 									Have a question about templates, licenses, or becoming a
 									creator? Drop us a message and our team will get back to you
 									within 24 hours.
@@ -1630,13 +1630,15 @@
 				</section>
 
 				<!-- FAQ -->
-				<section class="rounded-[45px] bg-[#101111] py-13 md:py-22">
-					<div class="container">
+				<section class="relative z-1">
+					<div class="container max-w-360 lg:px-0">
 						<div
-							class="flex flex-col gap-9 md:flex-row md:items-start md:gap-20 lg:gap-30"
+							class="flex flex-col gap-9 rounded-[45px] bg-[#101111] p-13 md:flex-row md:items-start md:gap-20 md:p-22 lg:gap-30"
 						>
-							<div class="max-w-86">
-								<h2 class="text-[28px] leading-8.5 md:text-[34px]">
+							<div class="w-full max-w-86">
+								<h2
+									class="text-[28px] leading-8.5 font-medium md:text-[34px] md:leading-[1.3]"
+								>
 									Frequently asked questions
 								</h2>
 								<p class="text-small text-gray-light mt-4.5">
@@ -1911,7 +1913,7 @@
 				</section>
 
 				<!-- СTA -->
-				<section class="with-image-bg pt-35 pb-38">
+				<section class="with-image-bg z-0 -mt-10 pt-45 pb-38">
 					<img
 						class="image-bg"
 						src="./images/contacts/cta-image.png"

@@ -24,7 +24,7 @@
 	);
 
 	/* Fonts */
-	--font-inter: "Inter", sans-serif;
+	--font-inter: "Inter", -apple-system, "Segoe UI", sans-serif;
 
 	/* Colors */
 	--color-primary: #7426fa;
@@ -488,7 +488,7 @@
 		@apply bg-dark flex h-full flex-col overflow-hidden rounded-[14px] p-2.5 md:p-4;
 	}
 	.card-top {
-		@apply relative z-0 overflow-hidden rounded-lg after:absolute after:bottom-0 after:left-0 after:z-0 after:hidden after:h-2/3 after:w-full after:bg-linear-(--gradient-card) md:after:block;
+		@apply relative overflow-hidden rounded-lg after:absolute after:bottom-0 after:left-0 after:z-0 after:hidden after:h-2/3 after:w-full after:bg-linear-(--gradient-card) md:after:block;
 	}
 	.card-label-promo {
 		@apply bg-pink absolute top-0 right-0 w-20.5 rounded-bl-lg py-1 pl-2 text-[10px] text-white uppercase;
@@ -497,19 +497,22 @@
 		@apply bg-primary absolute top-0 right-0 w-20.5 rounded-bl-lg py-1 pl-2 text-[10px] text-white uppercase;
 	}
 	.card-image {
-		@apply aspect-square w-full overflow-hidden rounded-lg;
+		@apply relative -z-10 aspect-square w-full overflow-hidden rounded-lg;
 	}
 	.card-overlay {
-		@apply absolute inset-0 z-10 flex items-center justify-center gap-3 group-hover:visible group-hover:opacity-100 lg:invisible lg:bg-black/60 lg:opacity-0;
+		@apply absolute inset-0 flex items-center justify-center gap-3 group-hover:visible group-hover:opacity-100 lg:invisible lg:opacity-0 [&_button]:relative [&_button]:z-10;
 	}
 	.card-title {
-		@apply line-clamp-2 font-medium group-hover:underline;
+		@apply line-clamp-2 font-medium;
 	}
 	.card-text {
 		@apply text-gray mt-0.5 text-[13px];
 	}
 	.card-price {
 		@apply text-sm font-medium;
+	}
+	.card-with-before {
+		@apply relative isolate before:invisible before:absolute before:inset-0 before:z-10 before:bg-black/60 before:opacity-0 hover:before:visible hover:before:opacity-100;
 	}
 
 	/* Product Main Player */
