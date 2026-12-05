@@ -8,12 +8,13 @@
 		<!-- CSS -->
 		<link rel="stylesheet" href="./css/output.css" />
 
-		<!-- Google Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- Font -->
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-			rel="stylesheet"
+			rel="preload"
+			href="./fonts/inter-variable.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
 
 		<!-- Libs -->
@@ -1794,10 +1795,10 @@
 							<div class="grid gap-5">
 								<h2>New Card</h2>
 								<!-- Card -->
-								<a href="./product.html" class="card group card-with-before">
+								<a href="./product.html" class="card group">
 									<!-- Card Content -->
 									<!-- Image & Price -->
-									<div class="card-top group">
+									<div class="card-top">
 										<!-- Label Promo -->
 										<div class="card-label-promo">Promo</div>
 										<!-- Image -->
@@ -1809,7 +1810,7 @@
 
 										<!-- Price & Buy desktop -->
 										<div
-											class="absolute bottom-0 left-0 z-20 hidden w-full items-center justify-between p-3 md:flex"
+											class="absolute bottom-0 left-0 z-10 hidden w-full items-center justify-between p-3 md:flex"
 										>
 											<p class="card-price">$4.50</p>
 											<button
@@ -1841,7 +1842,7 @@
 										</div>
 
 										<!-- Overlay -->
-										<div class="card-overlay bg-transparent">
+										<div class="card-overlay">
 											<button
 												class="play-btn group paused"
 												data-track-src="./audio/audio.mp3"
@@ -1918,7 +1919,7 @@
 									</div>
 
 									<!-- Title & Text -->
-									<div class="group z-20 mt-3 flex flex-col">
+									<div class="group mt-3 flex flex-col">
 										<h4 class="card-title">
 											CamelPhat, Josh Gigante - So Good Ableton Remake
 										</h4>

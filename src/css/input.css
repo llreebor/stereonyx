@@ -1,18 +1,13 @@
 @import "tailwindcss";
 
 /* Local Font */
-/* @font-face {
-	font-family: "MyFont";
-	src: url("../fonts/myfont.eot");
-	src:
-		url("../fonts/myfont.eot?#iefix") format("embedded-opentype"),
-		url("../fonts/myfont.woff2") format("woff2"),
-		url("../fonts/myfont.woff") format("woff"),
-		url("../fonts/myfont.ttf") format("truetype");
-	font-weight: normal;
+@font-face {
+	font-family: "Inter";
+	src: url("../fonts/inter-variable.woff2") format("woff2");
+	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
-} */
+}
 
 /* Variables */
 @theme {
@@ -192,7 +187,7 @@
 
 	/* Header */
 	.fixed-header {
-		@apply fixed top-0 right-0 left-0 z-20 transition-transform duration-300;
+		@apply fixed top-0 right-0 left-0 z-30 transition-transform duration-300;
 	}
 	.menu-item {
 		@variant hover {
@@ -221,10 +216,10 @@
 		@apply bg-dark grid h-auto grid-cols-6 gap-10 rounded-[10px] px-5 py-6.5;
 	} */
 	.submenu-wrapper {
-		@apply bg-dark h-auto columns-6 gap-10 gap-x-8 rounded-[10px] px-5 py-6.5;
+		@apply bg-dark h-auto columns-6 gap-10 gap-x-8 self-start rounded-[10px] px-5 py-6.5 [column-fill:balance];
 	}
 	.submenu-item {
-		@apply break-inside-avoid pb-6;
+		@apply block break-inside-avoid pb-6 [-webkit-column-break-inside:avoid];
 	}
 	.submenu-item {
 		@apply break-inside-avoid border-t border-t-[#262728] py-3.25;
@@ -485,7 +480,7 @@
 
 	/* Card */
 	.card {
-		@apply bg-dark flex h-full flex-col overflow-hidden rounded-[14px] p-2.5 md:p-4;
+		@apply bg-dark isolate flex h-full flex-col overflow-hidden rounded-[14px] p-2.5 md:p-4;
 	}
 	.card-top {
 		@apply relative overflow-hidden rounded-lg after:absolute after:bottom-0 after:left-0 after:z-0 after:hidden after:h-2/3 after:w-full after:bg-linear-(--gradient-card) md:after:block;
@@ -497,22 +492,19 @@
 		@apply bg-primary absolute top-0 right-0 w-20.5 rounded-bl-lg py-1 pl-2 text-[10px] text-white uppercase;
 	}
 	.card-image {
-		@apply relative -z-10 aspect-square w-full overflow-hidden rounded-lg;
+		@apply aspect-square w-full overflow-hidden rounded-lg;
 	}
 	.card-overlay {
-		@apply absolute inset-0 flex items-center justify-center gap-3 group-hover:visible group-hover:opacity-100 lg:invisible lg:opacity-0 [&_button]:relative [&_button]:z-10;
+		@apply absolute inset-0 flex items-center justify-center gap-3 group-hover:visible group-hover:opacity-100 lg:invisible lg:bg-black/60 lg:opacity-0 [&_button]:relative [&_button]:z-10;
 	}
 	.card-title {
-		@apply line-clamp-2 font-medium;
+		@apply line-clamp-2 font-medium underline-offset-2 hover:underline;
 	}
 	.card-text {
 		@apply text-gray mt-0.5 text-[13px];
 	}
 	.card-price {
 		@apply text-sm font-medium;
-	}
-	.card-with-before {
-		@apply relative isolate before:invisible before:absolute before:inset-0 before:z-10 before:bg-black/60 before:opacity-0 hover:before:visible hover:before:opacity-100;
 	}
 
 	/* Product Main Player */

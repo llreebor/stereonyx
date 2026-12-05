@@ -1101,9 +1101,6 @@
   .bg-secondary {
     background-color: var(--color-secondary);
   }
-  .bg-transparent {
-    background-color: transparent;
-  }
   .bg-violet-600 {
     background-color: var(--color-violet-600);
   }
@@ -2332,6 +2329,13 @@
     }
   }
 }
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 @layer base {
   body {
     position: relative;
@@ -2603,7 +2607,7 @@
     top: 0px;
     right: 0px;
     left: 0px;
-    z-index: 20;
+    z-index: 30;
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
@@ -2717,13 +2721,17 @@
     columns: 6;
     gap: calc(var(--spacing) * 10);
     column-gap: calc(var(--spacing) * 8);
+    align-self: flex-start;
     border-radius: 10px;
     background-color: var(--color-dark);
     padding-inline: calc(var(--spacing) * 5);
     padding-block: calc(var(--spacing) * 6.5);
+    column-fill: balance;
   }
   .submenu-item {
+    display: block;
     padding-bottom: calc(var(--spacing) * 6);
+    -webkit-column-break-inside: avoid;
     break-inside: avoid;
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
@@ -3616,6 +3624,7 @@
     }
   }
   .card {
+    isolation: isolate;
     display: flex;
     height: 100%;
     flex-direction: column;
@@ -3698,8 +3707,6 @@
     text-transform: uppercase;
   }
   .card-image {
-    position: relative;
-    z-index: calc(10 * -1);
     aspect-ratio: 1 / 1;
     width: 100%;
     overflow: hidden;
@@ -3726,6 +3733,12 @@
       visibility: hidden;
     }
     @media (width >= 64rem) {
+      background-color: color-mix(in srgb, #000 60%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+      }
+    }
+    @media (width >= 64rem) {
       opacity: 0%;
     }
     & button {
@@ -3742,6 +3755,12 @@
     -webkit-line-clamp: 2;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
+    text-underline-offset: 2px;
+    &:hover {
+      @media (hover: hover) {
+        text-decoration-line: underline;
+      }
+    }
   }
   .card-text {
     margin-top: calc(var(--spacing) * 0.5);
@@ -3753,53 +3772,6 @@
     line-height: var(--tw-leading, var(--text-sm--line-height));
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
-  }
-  .card-with-before {
-    position: relative;
-    isolation: isolate;
-    &::before {
-      content: var(--tw-content);
-      visibility: hidden;
-    }
-    &::before {
-      content: var(--tw-content);
-      position: absolute;
-    }
-    &::before {
-      content: var(--tw-content);
-      inset: 0px;
-    }
-    &::before {
-      content: var(--tw-content);
-      z-index: 10;
-    }
-    &::before {
-      content: var(--tw-content);
-      background-color: color-mix(in srgb, #000 60%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
-      }
-    }
-    &::before {
-      content: var(--tw-content);
-      opacity: 0%;
-    }
-    &:hover {
-      @media (hover: hover) {
-        &::before {
-          content: var(--tw-content);
-          visibility: visible;
-        }
-      }
-    }
-    &:hover {
-      @media (hover: hover) {
-        &::before {
-          content: var(--tw-content);
-          opacity: 100%;
-        }
-      }
-    }
   }
   .preview-card {
     border-radius: var(--radius-lg);
