@@ -3,6 +3,7 @@
 		"dev": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --watch"
 	},
 	"dependencies": {
+		"@fontsource-variable/inter": "^5.3.1",
 		"@tailwindcss/cli": "^4.3.3",
 		"tailwindcss": "^4.3.3"
 	},
