@@ -180,6 +180,71 @@ function initDesktopSubmenu() {
 	})
 }
 
+function initSubmenuColumns(columnCount = 6) {
+	document.querySelectorAll("#menu .submenu-wrapper").forEach((wrapper) => {
+		let lastWidth = 0
+
+		const layout = () => {
+			const width = wrapper.clientWidth
+			if (!width || width === lastWidth) return
+			lastWidth = width
+
+			const items = Array.from(wrapper.querySelectorAll(".submenu-item"))
+			if (!items.length) return
+
+			const heights = items.map((el) => el.offsetHeight)
+
+			const fits = (limit) => {
+				let cols = 1
+				let acc = 0
+				for (const h of heights) {
+					if (h > limit) return false
+					if (acc + h > limit) {
+						cols++
+						acc = h
+					} else {
+						acc += h
+					}
+				}
+				return cols <= columnCount
+			}
+
+			let lo = Math.max(...heights)
+			let hi = heights.reduce((sum, h) => sum + h, 0)
+			while (lo < hi) {
+				const mid = (lo + hi) >> 1
+				if (fits(mid)) hi = mid
+				else lo = mid + 1
+			}
+
+			const columns = Array.from({ length: columnCount }, () => {
+				const col = document.createElement("div")
+				col.className = "submenu-col"
+				return col
+			})
+			let index = 0
+			let acc = 0
+			items.forEach((item, i) => {
+				const h = heights[i]
+				if (acc > 0 && acc + h > lo) {
+					index++
+					acc = 0
+				}
+				acc += h
+				columns[index].appendChild(item)
+			})
+			wrapper.replaceChildren(...columns)
+		}
+
+		new ResizeObserver(layout).observe(wrapper)
+		layout()
+		document.fonts?.ready.then(() => {
+			lastWidth = 0
+			layout()
+		})
+	})
+}
+
 // Toggle buttons state
 function initPlayButtons(root = document) {
 	root.addEventListener("click", (e) => {
@@ -1652,6 +1717,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	initializeMobileMenu()
 	toggleBannerVisibility()
 	initDesktopSubmenu()
+	initSubmenuColumns()
 
 	// Play&Pause button & Favorite Buttons
 	initPlayButtons()
