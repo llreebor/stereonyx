@@ -269,8 +269,6 @@ function initExclusivePlayback(root = document) {
 		const btn = e.target.closest(".play-btn")
 		if (!btn || btn.dataset.trackSrc) return
 
-		// Выполняется после initPlayButtons (порядок подключения),
-		// поэтому проверяем уже обновлённое состояние кнопки.
 		if (btn.classList.contains("paused")) return
 
 		root.querySelectorAll(".play-btn:not(.paused)").forEach((other) => {
@@ -288,7 +286,6 @@ function initDropdown(dropdown, sheet) {
 	const menu = dropdown.querySelector("[data-dropdown-menu]")
 	if (!trigger || !menu) return
 
-	// Sheet-режим включается только если есть data-sheet + контент + контейнер в sheet
 	const sheetEl = trigger.dataset.sheet
 		? document.getElementById(trigger.dataset.sheet)
 		: null

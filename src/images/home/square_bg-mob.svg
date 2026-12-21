@@ -1,0 +1,14 @@
+<svg width="375" height="460" viewBox="0 0 375 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_538_121" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-42" y="0" width="460" height="460">
+<circle cx="188" cy="230" r="230" fill="url(#paint0_radial_538_121)"/>
+</mask>
+<g mask="url(#mask0_538_121)">
+<path d="M-40.6094 2.14062H419.391M-40.2683 461.071V2.49916M-40.6094 59.5073L419.391 59.4624M17.1441 461.071V2.49916M-40.6094 116.873L419.391 116.783M74.5566 461.071V2.49916M-40.6094 174.24L419.391 174.105M131.969 461.071V2.49916M-40.6094 231.606L419.391 231.426M189.381 461.071V2.49916M-40.6094 288.972L419.391 288.748M246.794 461.071V2.49916M-40.6094 346.338L419.391 346.069M304.207 461.071V2.49916M-40.6094 403.705L419.391 403.391M361.619 461.071V2.49916M-40.6094 461.071L419.391 460.712M419.032 461.071V2.49916" stroke="#24272A"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_538_121" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(188 230) rotate(90) scale(230)">
+<stop stop-color="#737373"/>
+<stop offset="1" stop-color="#737373" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

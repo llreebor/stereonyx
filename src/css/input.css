@@ -1,55 +1,6 @@
 @import "tailwindcss";
 
 /* Local Font */
-/* @font-face {
-	font-family: "Inter";
-	src: url("../fonts/Inter-Regular.otf") format("opentype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Inter";
-	src: url("../fonts/Inter-Medium.otf") format("opentype");
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Inter";
-	src: url("../fonts/Inter-SemiBold.otf") format("opentype");
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Inter";
-	src: url("../fonts/Inter-Bold.otf") format("opentype");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Inter";
-	src: url("../fonts/Inter-ExtraBold.otf") format("opentype");
-	font-weight: 800;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Inter";
-	src: url("../fonts/Inter-Black.otf") format("opentype");
-	font-weight: 900;
-	font-style: normal;
-	font-display: swap;
-} */
-
-/* font-weight: 400 */
 @font-face {
 	font-family: "Inter";
 	font-style: normal;
@@ -426,6 +377,7 @@
 	/* Gradients */
 	--gradient-banner: 90deg, #7426fa 0%, #2dd8a2 100%;
 	--gradient-home-hero: 76deg, #000 -7.39%, rgba(0, 0, 0, 0) 43.74%;
+	--gradient-home-hero-mob: 90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.67) 70%;
 	--gradient-card:
 		180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.54) 55.31%,
 		rgba(0, 0, 0, 0.95) 115.05%;
@@ -433,6 +385,8 @@
 	--gradient-product:
 		0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.32) 50%,
 		rgba(0, 0, 0, 0) 79.33%;
+	--gradient-scrim:
+		90deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.35) 44%, rgb(0 0 0 / 0.1) 100%;
 
 	--gradient-product-2: 0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.7) 100%;
 
@@ -660,6 +614,11 @@
 	}
 	.burger-btn-bottom-line {
 		@apply absolute bottom-0 left-0 h-0.5 w-full bg-white transition-transform;
+	}
+
+	/* Home Hero slider */
+	.home-hero-slide {
+		@apply flex max-h-88.5 flex-col overflow-hidden rounded-2xl px-6 pt-8 pb-13 before:absolute before:inset-0 before:-z-10 before:transition-all after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-linear-(--gradient-home-hero-mob) after:mix-blend-multiply hover:before:bg-linear-(--gradient-scrim) sm:min-h-auto lg:p-9.5 lg:after:bg-linear-(--gradient-home-hero);
 	}
 
 	/* Input */

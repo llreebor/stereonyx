@@ -24,7 +24,7 @@
 		/>
 	</head>
 	<body>
-		<div class="wrapper flex min-h-full flex-col">
+		<div class="wrapper flex min-h-full flex-col overflow-hidden">
 			<!-- Banner & Header -->
 			<div
 				class="header-wrapper sticky top-0 left-0 z-10 h-auto w-full bg-black"
@@ -1518,7 +1518,7 @@
 			<!-- Main Content -->
 			<main class="relative flex-auto">
 				<!-- Hero -->
-				<section class="z-0 pt-4 pb-7">
+				<section class="z-0 pt-4 pb-7 md:py-6.5">
 					<div class="container">
 						<!-- Slider main container -->
 						<div class="swiper swiper-home-hero group relative">
@@ -1526,9 +1526,7 @@
 							<div class="swiper-wrapper">
 								<!-- Slides -->
 								<div class="swiper-slide z-0">
-									<div
-										class="with-image-bg flex min-h-88.5 flex-col overflow-hidden rounded-2xl px-6 pt-8 pb-13 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-linear-(--gradient-home-hero) after:mix-blend-multiply sm:min-h-auto lg:p-9.5"
-									>
+									<div class="with-image-bg home-hero-slide">
 										<img
 											class="image-bg mix-blend-multiply"
 											src="./images/home/hero.png"
@@ -1557,7 +1555,7 @@
 
 										<!-- Play & Favorite buttons -->
 										<div
-											class="relative z-10 order-1 flex items-center gap-3 md:order-2 md:mt-14"
+											class="relative z-10 order-1 flex items-center gap-3 md:order-2 md:mt-12.5"
 										>
 											<button
 												class="play-btn group paused play-btn-hero"
@@ -1611,10 +1609,10 @@
 												</svg>
 											</button>
 											<button
-												class="bg-gray-dark favorite-button hover:bg-gray-dark/90 group hidden size-13.25 items-center justify-center rounded-full sm:flex"
+												class="bg-gray-dark favorite-button group hover:bg-secondary-hover hidden size-13.25 items-center justify-center rounded-full sm:flex"
 											>
 												<svg
-													class="pointer-events-none"
+													class="pointer-events-none w-4"
 													width="19"
 													height="17"
 													viewBox="0 0 19 17"
@@ -1634,9 +1632,7 @@
 									</div>
 								</div>
 								<div class="swiper-slide z-0">
-									<div
-										class="with-image-bg flex min-h-88.5 flex-col overflow-hidden rounded-2xl px-6 pt-8 pb-13 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-linear-(--gradient-home-hero) after:mix-blend-multiply sm:min-h-auto lg:p-9.5"
-									>
+									<div class="with-image-bg home-hero-slide">
 										<img
 											class="image-bg mix-blend-multiply"
 											src="./images/home/hero.png"
@@ -1663,7 +1659,7 @@
 
 										<!-- Play & Favorite buttons -->
 										<div
-											class="relative z-10 order-1 flex items-center gap-3 md:order-2 md:mt-14"
+											class="relative z-10 order-1 flex items-center gap-3 md:order-2 md:mt-12.5"
 										>
 											<button
 												class="play-btn group paused play-btn-hero"
@@ -1717,10 +1713,10 @@
 												</svg>
 											</button>
 											<button
-												class="bg-gray-dark favorite-button hover:bg-gray-dark/90 group hidden size-13.25 items-center justify-center rounded-full sm:flex"
+												class="bg-gray-dark favorite-button group hover:bg-secondary-hover hidden size-13.25 items-center justify-center rounded-full sm:flex"
 											>
 												<svg
-													class="pointer-events-none"
+													class="pointer-events-none w-4"
 													width="19"
 													height="17"
 													viewBox="0 0 19 17"
@@ -1742,7 +1738,7 @@
 							</div>
 							<!-- If we need pagination -->
 							<div
-								class="swiper-pagination swiper-pagination-home-hero bottom-0 left-1/2! max-w-fit -translate-x-1/2! md:bottom-8!"
+								class="swiper-pagination swiper-pagination-home-hero bottom-0 left-1/2! max-w-fit -translate-x-1/2! md:bottom-5.5!"
 							></div>
 
 							<!-- If we need navigation buttons -->
@@ -1816,7 +1812,7 @@
 										>
 											<p class="card-price">$4.50</p>
 											<button
-												class="bg-gray-dark hover:bg-gray-dark/80 flex aspect-square size-8 items-center justify-center rounded-full"
+												class="bg-gray-dark hover:bg-secondary-hover flex aspect-square size-8 items-center justify-center rounded-full"
 											>
 												<svg
 													width="16"
@@ -1898,7 +1894,7 @@
 												</svg>
 											</button>
 											<button
-												class="bg-gray-dark favorite-button group hidden size-9 items-center justify-center rounded-full lg:flex lg:size-13.25"
+												class="bg-gray-dark hover:bg-secondary-hover favorite-button group hidden size-9 items-center justify-center rounded-full lg:flex lg:size-13.25"
 											>
 												<svg
 													class="pointer-events-none"
@@ -1969,7 +1965,7 @@
 				<!-- Categories -->
 				<section class="pt-4">
 					<div class="container pr-0 md:pr-4">
-						<div class="space-y-14">
+						<div class="space-y-11">
 							<!-- New Releases -->
 							<div>
 								<!-- Header & Controls -->
@@ -2000,7 +1996,7 @@
 											</button>
 
 											<div
-												class="swiper-home-category-new-fraction text-gray! w-7! shrink-0 text-[13px]"
+												class="swiper-home-category-new-fraction text-gray! w-4.5! shrink-0 text-[13px]"
 											></div>
 
 											<button
@@ -4761,60 +4757,71 @@
 				</section>
 
 				<!-- Stats -->
-				<section class="relative z-0 py-14 lg:py-35">
-					<img
-						class="absolute -top-23 left-0 -z-10 hidden lg:block"
-						src="./images/home/stats-left.svg"
-						alt="stats left image"
-					/>
-					<img
-						class="absolute -top-50 right-0 -z-10 hidden lg:block"
-						src="./images/home/stats-right.png"
-						alt="stats right image"
-					/>
-					<div class="container">
-						<div
-							class="grid grid-cols-2 gap-6 sm:items-start md:grid-cols-4 md:gap-0"
-						>
+				<section class="">
+					<div
+						class="relative z-0 mx-auto w-full max-w-[1560px] py-14 lg:py-35"
+					>
+						<!-- Vectors -->
+						<img
+							class="absolute -bottom-20 left-2 -z-10 hidden lg:block"
+							src="./images/home/square_bg-stats-left.svg"
+							alt="stats left image"
+						/>
+						<img
+							class="absolute -top-41.5 -right-10 -z-10 hidden lg:block"
+							src="./images/home/square_bg-stats-right.svg"
+							alt="stats right image"
+						/>
+						<img
+							class="absolute top-20 left-1/2 -z-10 -translate-x-1/2 lg:hidden"
+							src="./images/home/square_bg-mob.svg"
+							alt="stats right image"
+						/>
+
+						<div class="container">
 							<div
-								class="flex flex-col items-center justify-center gap-1 border-r-[#212428] text-center last:border-r-0 md:gap-3 lg:border-r"
+								class="grid grid-cols-2 gap-6 sm:items-start md:grid-cols-4 md:gap-0"
 							>
-								<p class="tracking-0 text-[35px] md:text-4xl lg:text-[52px]">
-									10,000+
-								</p>
-								<p class="md:text-small text-gray text-small">
-									sounds & samples
-								</p>
-							</div>
-							<div
-								class="flex flex-col items-center justify-center gap-1 border-r-[#212428] text-center last:border-r-0 md:gap-3 lg:border-r"
-							>
-								<p class="tracking-0 text-[35px] md:text-4xl lg:text-[52px]">
-									500+ hrs
-								</p>
-								<p class="md:text-small text-gray text-small">
-									of studio-ready content
-								</p>
-							</div>
-							<div
-								class="flex flex-col items-center justify-center gap-1 border-r-[#212428] text-center last:border-r-0 md:gap-3 lg:border-r"
-							>
-								<p class="tracking-0 text-[35px] md:text-4xl lg:text-[52px]">
-									100%
-								</p>
-								<p class="md:text-small text-gray text-small">
-									Ableton Live compatible
-								</p>
-							</div>
-							<div
-								class="flex flex-col items-center justify-center gap-3 border-r-[#212428] text-center last:border-r-0 lg:border-r"
-							>
-								<p class="tracking-0 text-[35px] md:text-4xl md:text-[52px]">
-									50+
-								</p>
-								<p class="md:text-small text-gray text-sm">
-									ready-to-use projects
-								</p>
+								<div
+									class="flex flex-col items-center justify-center gap-1 border-r-[#212428] text-center last:border-r-0 md:gap-3 lg:border-r"
+								>
+									<p class="tracking-0 text-[35px] md:text-4xl lg:text-[52px]">
+										10,000+
+									</p>
+									<p class="md:text-small text-gray text-small">
+										sounds & samples
+									</p>
+								</div>
+								<div
+									class="flex flex-col items-center justify-center gap-1 border-r-[#212428] text-center last:border-r-0 md:gap-3 lg:border-r"
+								>
+									<p class="tracking-0 text-[35px] md:text-4xl lg:text-[52px]">
+										500+ hrs
+									</p>
+									<p class="md:text-small text-gray text-small">
+										of studio-ready content
+									</p>
+								</div>
+								<div
+									class="flex flex-col items-center justify-center gap-1 border-r-[#212428] text-center last:border-r-0 md:gap-3 lg:border-r"
+								>
+									<p class="tracking-0 text-[35px] md:text-4xl lg:text-[52px]">
+										100%
+									</p>
+									<p class="md:text-small text-gray text-small">
+										Ableton Live compatible
+									</p>
+								</div>
+								<div
+									class="flex flex-col items-center justify-center gap-3 border-r-[#212428] text-center last:border-r-0 lg:border-r"
+								>
+									<p class="tracking-0 text-[35px] md:text-4xl md:text-[52px]">
+										50+
+									</p>
+									<p class="md:text-small text-gray text-sm">
+										ready-to-use projects
+									</p>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -4840,7 +4847,7 @@
 											class="flex h-full flex-col rounded-2xl border border-[#2B2E32] bg-[#191B1E] p-6 md:p-8.5 md:pt-9.5"
 										>
 											<img
-												class="max-w-fit"
+												class="block h-4.5 w-auto self-start"
 												src="./images/icons/stars.svg"
 												alt="star icons"
 											/>
@@ -4862,7 +4869,7 @@
 											class="flex h-full flex-col rounded-2xl border border-[#2B2E32] bg-[#191B1E] p-6 md:p-8.5 md:pt-9.5"
 										>
 											<img
-												class="max-w-fit"
+												class="block h-4.5 w-auto self-start"
 												src="./images/icons/stars.svg"
 												alt="star icons"
 											/>
@@ -4885,7 +4892,7 @@
 											class="flex h-full flex-col rounded-2xl border border-[#2B2E32] bg-[#191B1E] p-6 md:p-8.5 md:pt-9.5"
 										>
 											<img
-												class="max-w-fit"
+												class="block h-4.5 w-auto self-start"
 												src="./images/icons/stars.svg"
 												alt="star icons"
 											/>
@@ -4907,7 +4914,7 @@
 											class="flex h-full flex-col rounded-2xl border border-[#2B2E32] bg-[#191B1E] p-6 md:p-8.5 md:pt-9.5"
 										>
 											<img
-												class="max-w-fit"
+												class="block h-4.5 w-auto self-start"
 												src="./images/icons/stars.svg"
 												alt="star icons"
 											/>

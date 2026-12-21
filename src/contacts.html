@@ -1517,13 +1517,20 @@
 			<!-- Main Content -->
 			<main class="relative flex-auto">
 				<!-- Contacts -->
-				<section class="relative z-0 py-8 md:py-10 lg:py-20">
+				<section
+					class="relative overflow-hidden py-8 md:overflow-visible md:py-10 lg:py-20"
+				>
 					<!-- Image Vector -->
-					<img
-						class="absolute -top-12 left-1/2 -z-10 hidden -translate-x-1/2 lg:block"
-						src="./images/contacts/square_bg.svg"
-						alt="vector"
-					/>
+					<picture
+						class="absolute top-5.25 right-0 md:-top-12 md:left-1/2 md:size-115 md:-translate-x-1/2"
+					>
+						<source
+							media="(min-width: 768px)"
+							srcset="./images/contacts/square_bg.svg"
+						/>
+						<img src="./images/contacts/vector-mob.png" alt="vector" />
+					</picture>
+
 					<div class="container">
 						<div class="relative z-0 grid gap-5 md:grid-cols-2">
 							<img
