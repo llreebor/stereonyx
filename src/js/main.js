@@ -1800,7 +1800,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				spaceBetween: 16,
 			},
 			768: {
-				slidesPerView: 4.3,
+				slidesPerView: 3.4,
 				spaceBetween: 24,
 			},
 			1024: {

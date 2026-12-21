@@ -503,7 +503,7 @@
 		@apply [&_span]:bg-primary gap-0 px-5 py-2.75 text-sm [&_img]:ml-2.5 [&_span]:ml-1.5 [&_span]:inline-flex [&_span]:size-4.5 [&_span]:items-center [&_span]:justify-center [&_span]:rounded-full [&_span]:text-xs [&_span]:text-white;
 	}
 	.btn-sort-by {
-		@apply lg:bg-secondary w-full flex-row-reverse gap-3 border border-[#2B2E32] px-5 py-2.75 text-xs text-white sm:text-sm lg:flex-row [&_img]:ml-0;
+		@apply lg:bg-secondary border-secondary w-full flex-row-reverse gap-3 border px-5 py-2.75 text-sm text-white lg:flex-row [&_img]:ml-0;
 		@variant hover {
 			@apply bg-[#2B2E32];
 		}
@@ -741,19 +741,19 @@
 	.pagination-btn {
 		@apply text-small flex size-10 items-center justify-center rounded-[9px] bg-[#191B1E] text-white;
 		@variant hover {
-			@apply not-disabled:bg-dark;
+			@apply not-disabled:bg-[#24272B];
 		}
 	}
 	.pagination-btn-page {
 		@apply [.active]:bg-primary block size-10 rounded-md bg-[#191B1E] text-sm font-medium text-white [.active]:text-white;
 		@variant hover {
-			@apply bg-dark [.active]:bg-primary;
+			@apply [.active]:bg-primary bg-[#24272B];
 		}
 	}
 	.pagination-empty {
 		@apply text-small flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[9px] text-[#676C77];
 		@variant hover {
-			@apply bg-dark;
+			@apply bg-[#24272B];
 		}
 	}
 
@@ -787,6 +787,12 @@
 	.sticky-track[hidden] {
 		display: none;
 	}
+	.player-list-horizontal {
+		@apply flex gap-1.5;
+	}
+	.player-list-text {
+		@apply text-gray after:bg-gray relative shrink-0 text-[13px] not-first:pl-2 after:top-1/2 after:left-0 after:size-0.5 after:-translate-y-1/2 after:rounded-full not-first:after:absolute;
+	}
 	.play-btn {
 		@apply bg-primary hover:bg-primary-hover flex size-9 items-center justify-center rounded-full md:size-13.25;
 	}
@@ -794,7 +800,7 @@
 		@apply bg-primary hover:bg-primary-hover flex size-13.25 items-center justify-center rounded-full;
 	}
 	.play-btn-track {
-		@apply bg-primary [.paused]:bg-secondary flex size-10 shrink-0 items-center justify-center rounded-full;
+		@apply bg-primary hover:bg-primary-hover [.paused]:bg-secondary [.paused]:hover:bg-secondary-hover flex size-10 shrink-0 items-center justify-center rounded-full;
 	}
 	.mobile-track-indicator {
 		@apply h-1 w-full bg-[#2C2F35];
@@ -859,7 +865,7 @@
 		@apply rounded-lg border border-transparent transition-colors;
 	}
 	.preview-play-btn {
-		@apply bg-primary [.paused]:bg-gray-dark hover:bg-primary-hover flex size-13.25 items-center justify-center rounded-full;
+		@apply bg-primary hover:bg-primary-hover [.paused]:bg-gray-dark [.paused]:hover:bg-secondary-hover flex size-13.25 items-center justify-center rounded-full;
 	}
 
 	/* Filter Tags */
@@ -907,6 +913,11 @@
 		pointer-events: auto;
 		display: flex !important; /* было block — из‑за этого не работал scroll */
 		flex-direction: column;
+	}
+
+	/* Empty Item */
+	.empty-item {
+		@apply mx-auto mt-14 mb-6 flex flex-col items-center justify-center text-center md:my-20;
 	}
 
 	/* Article */
@@ -990,7 +1001,7 @@
 		@apply text-small flex items-center gap-3 rounded-[10px] p-2.5 font-medium text-white hover:bg-[#1D1E20] [.current]:bg-[#1D1E20];
 	}
 	.profile-menu-link-icon {
-		@apply border-secondary flex aspect-square size-9 items-center justify-center rounded-md border bg-[#141416] group-hover:bg-[#2F3033] group-[.current]:border-[#2F3033] group-[.current]:bg-[#2F3033];
+		@apply border-secondary flex aspect-square size-9 items-center justify-center rounded-md border bg-[#141416] group-hover:border-[#2F3033] group-hover:bg-[#2F3033] group-[.current]:border-[#2F3033] group-[.current]:bg-[#2F3033];
 	}
 }
 

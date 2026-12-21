@@ -1644,7 +1644,7 @@
 												class="md:bg-gray-dark favorite-button group absolute -top-6 -right-3 flex size-9 items-center justify-center rounded-full md:static md:flex md:size-12"
 											>
 												<svg
-													class="pointer-events-none"
+													class="pointer-events-none w-4"
 													width="19"
 													height="17"
 													viewBox="0 0 19 17"
@@ -1939,13 +1939,17 @@
 
 				<!-- Slider -->
 				<section class="pt-4 pb-10 lg:pb-20">
-					<div class="container">
+					<div class="container px-0 md:px-4">
 						<div class="space-y-5">
-							<p class="text-[22px] font-medium text-white md:text-xl">
+							<p
+								class="px-4 text-[22px] font-medium text-white md:px-0 md:text-xl"
+							>
 								People also bought 
 							</p>
 							<!-- Slider main container -->
-							<div class="swiper swiper-product-more mt-6 hidden">
+							<div
+								class="swiper swiper-product-more mt-6 hidden px-4! md:px-0!"
+							>
 								<!-- Additional required wrapper -->
 								<div class="swiper-wrapper">
 									<!-- Slides -->
@@ -3066,9 +3070,9 @@
 				<div class="modal-overlay"></div>
 			</div>
 
-			<!-- Coockies -->
+			<!-- Cookies -->
 			<div
-				class="fixed right-7.5 bottom-7.5 left-7.5 z-5 flex flex-col gap-3 rounded-[14px] border border-[#212428] bg-black px-5 py-4.5 sm:left-[unset] sm:w-full sm:max-w-130 sm:flex-row sm:items-center"
+				class="fixed right-4 bottom-4 left-4 z-5 flex flex-col gap-3 rounded-[14px] border border-[#212428] bg-black px-5 py-4.5 sm:left-[unset] sm:w-full sm:max-w-130 sm:flex-row sm:items-center"
 			>
 				<p class="text-gray-light text-[13px]">
 					We use cookies to improve your experience.  See our
@@ -3091,7 +3095,7 @@
 			</div>
 
 			<!-- Footer -->
-			<footer class="border-t border-t-[#181A1D] pt-11">
+			<footer class="border-t border-t-[#181A1D] pt-7.5 md:pt-11">
 				<div class="container">
 					<!-- Footer Top -->
 					<div
@@ -3182,7 +3186,9 @@
 								</li>
 							</ul>
 						</div>
-						<div class="flex flex-wrap gap-10 md:ml-auto lg:gap-20">
+						<div
+							class="grid grid-cols-2 gap-5 md:ml-auto md:flex md:gap-10 lg:gap-20"
+						>
 							<div class="space-y-2">
 								<p class="font-semibold">Popular Genres</p>
 								<nav>

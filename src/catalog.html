@@ -1517,7 +1517,7 @@
 			<!-- Main Content -->
 			<main class="relative flex-auto">
 				<!-- Catalog -->
-				<section class="pt-9 pb-14 md:pt-11 md:pb-21">
+				<section class="py-8 md:py-11">
 					<div class="container">
 						<h1 class="text-[28px] md:text-[34px]">Stereonyx Blog</h1>
 
@@ -5936,11 +5936,25 @@
 						>
 							<button
 								type="button"
-								class="pagination-btn pagination-btn-prev disabled:text-[#676C77]"
+								class="pagination-btn pagination-btn-prev group disabled:text-[#676C77]"
 								aria-label="Previous page"
 								disabled
 							>
-								‹
+								<svg
+									class="rotate-180"
+									width="8"
+									height="13"
+									viewBox="0 0 8 13"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M0.424316 0.424316L6.42432 6.42432L0.424317 12.4243"
+										stroke-width="1.2"
+										stroke="white"
+										class="group-disabled:stroke-[#676C77]"
+									/>
+								</svg>
 							</button>
 
 							<ul class="pagination-list" role="list">
@@ -5987,10 +6001,23 @@
 
 							<button
 								type="button"
-								class="pagination-btn pagination-btn-next disabled:text-[#676C77]"
+								class="pagination-btn pagination-btn-next group disabled:text-[#676C77]"
 								aria-label="Next page"
 							>
-								›
+								<svg
+									width="8"
+									height="13"
+									viewBox="0 0 8 13"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M0.424316 0.424316L6.42432 6.42432L0.424317 12.4243"
+										stroke-width="1.2"
+										stroke="white"
+										class="group-disabled:stroke-[#676C77]"
+									/>
+								</svg>
 							</button>
 						</nav>
 
@@ -6419,7 +6446,7 @@
 			</div>
 
 			<!-- Footer -->
-			<footer class="border-t border-t-[#181A1D] pt-11">
+			<footer class="border-t border-t-[#181A1D] pt-7.5 md:pt-11">
 				<div class="container">
 					<!-- Footer Top -->
 					<div
@@ -6497,7 +6524,9 @@
 								</li>
 							</ul>
 						</div>
-						<div class="flex flex-wrap gap-10 md:ml-auto lg:gap-20">
+						<div
+							class="grid grid-cols-2 gap-5 md:ml-auto md:flex md:gap-10 lg:gap-20"
+						>
 							<div class="space-y-2">
 								<p class="font-semibold">Popular Genres</p>
 								<nav>
