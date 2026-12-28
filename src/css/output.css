@@ -4216,6 +4216,9 @@
       }
     }
   }
+  [data-player-waveform] ::part(canvases),	[data-preview-waveform] ::part(canvases) {
+    opacity: 0.25;
+  }
   .filter-tag {
     display: flex;
     align-items: center;

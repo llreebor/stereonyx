@@ -868,6 +868,12 @@
 		@apply bg-primary hover:bg-primary-hover [.paused]:bg-gray-dark [.paused]:hover:bg-secondary-hover flex size-13.25 items-center justify-center rounded-full;
 	}
 
+	/* WaveSurfer: unplayed part is 50% opacity, played part stays 100% */
+	[data-player-waveform] ::part(canvases),
+	[data-preview-waveform] ::part(canvases) {
+		opacity: 0.25;
+	}
+
 	/* Filter Tags */
 	.filter-tag {
 		@apply flex items-center gap-1 rounded-md bg-[#141416] py-1.75 pr-1.5 pl-2.5 text-xs font-medium text-white;

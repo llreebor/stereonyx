@@ -907,6 +907,15 @@ const formatTime = (s) => {
 	return `${m}:${String(sec).padStart(2, "0")}`
 }
 
+// Unplayed bars are 50% opacity, played bars stay 100%.
+// An rgba waveColor would also fade
+// the played part, so the opacity is set on the unplayed canvases themselves
+function setWaveOpacity(ws, opacity = 0.5) {
+	const style = document.createElement("style")
+	style.textContent = `.canvases canvas { opacity: ${opacity}; }`
+	ws.getWrapper().getRootNode().appendChild(style)
+}
+
 // Init player
 function initPlayer(root) {
 	const playBtn = root.querySelector("[data-player-play]")
@@ -934,9 +943,10 @@ function initPlayer(root) {
 		cursorWidth: 0,
 		normalize: true,
 		dragToSeek: true,
-		waveColor: "#4b4b4f",
+		waveColor: "#ffffff",
 		progressColor: "#ffffff",
 	})
+	setWaveOpacity(ws)
 
 	const trackButtons = () =>
 		document.querySelectorAll(".play-btn[data-track-src]")
@@ -1204,9 +1214,10 @@ function initPreview(root) {
 		cursorWidth: 0,
 		normalize: true,
 		dragToSeek: true,
-		waveColor: "#4b4b4f",
+		waveColor: "#ffffff",
 		progressColor: "#ffffff",
 	})
+	setWaveOpacity(ws)
 
 	previewInstances.add(ws)
 
